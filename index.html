@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Wearline – preventive maintenance for manufacturing. Runs entirely in your browser; data is stored locally.">
+<meta name="theme-color" content="#0b1016">
+<title>Wearline – Preventive Maintenance</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f59e0b'/><path d='M5 20h5l3-9 4 14 3-9h7' stroke='%23111827' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#/dashboard">
+    <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="7" fill="#f59e0b"/><path d="M5 20h5l3-9 4 14 3-9h7" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="brand-name">Wearline</div><div class="brand-sub">Preventive Maintenance</div></div>
+  </a>
+  <nav>
+    <a href="#/dashboard" data-nav="dashboard"><span class="ico">▦</span>Dashboard</a>
+    <a href="#/machines" data-nav="machines"><span class="ico">⚙</span>Machines</a>
+    <a href="#/schedule" data-nav="schedule"><span class="ico">▤</span>Schedule</a>
+    <a href="#/premature" data-nav="premature"><span class="ico">⚠</span>Premature failures <span class="nav-count" id="navPremature"></span></a>
+    <a href="#/history" data-nav="history"><span class="ico">↺</span>Service log</a>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="data-box">
+      <div class="data-title">Data <span title="Everything is stored in this browser (localStorage). Nothing is sent to a server.">ⓘ stored in this browser</span></div>
+      <div class="data-btns">
+        <button class="btn sm" id="btnResetDemo" onclick="resetDemo()">↻ Reset demo data</button>
+        <button class="btn sm" id="btnStartEmpty" onclick="startEmpty()">∅ Start empty</button>
+        <button class="btn sm ghost" id="btnExport" onclick="exportData()">⤓ Export</button>
+        <button class="btn sm ghost" id="btnImport" onclick="importData()">⤒ Import</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    Urgent = &lt; 48 production hours left<br>Week = due by Sunday 23:59</div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="top-badges">
+      <a href="#/dashboard" class="pill pill-red" title="Urgent: under 48 h remaining"><span class="dot"></span>Urgent <b id="hdrUrgent">0</b></a>
+      <a href="#/dashboard" class="pill pill-amber" title="Due this week"><span class="dot"></span>This week <b id="hdrWeek">0</b></a>
+      <a href="#/premature" class="pill pill-violet" title="Premature failures"><span class="dot"></span>Premature <b id="hdrPremature">0</b></a>
+      <span class="clock" id="clock"></span>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal" role="dialog"><div id="modalBody"></div></div></div>
+<div id="toast"></div>
+<script src="js/backend.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
