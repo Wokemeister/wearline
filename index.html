@@ -1,56 +1,234 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="sv">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Wearline – preventive maintenance for manufacturing. Runs entirely in your browser; data is stored locally.">
-<meta name="theme-color" content="#0b1016">
-<title>Wearline – Preventive Maintenance</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f59e0b'/><path d='M5 20h5l3-9 4 14 3-9h7' stroke='%23111827' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wearline — Crusher WR-5000 &amp; Processing System WP-3000</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<aside class="sidebar">
-  <a class="brand" href="#/dashboard">
-    <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="7" fill="#f59e0b"/><path d="M5 20h5l3-9 4 14 3-9h7" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><div class="brand-name">Wearline</div><div class="brand-sub">Preventive Maintenance</div></div>
-  </a>
-  <nav>
-    <a href="#/dashboard" data-nav="dashboard"><span class="ico">▦</span>Dashboard</a>
-    <a href="#/machines" data-nav="machines"><span class="ico">⚙</span>Machines</a>
-    <a href="#/schedule" data-nav="schedule"><span class="ico">▤</span>Schedule</a>
-    <a href="#/premature" data-nav="premature"><span class="ico">⚠</span>Premature failures <span class="nav-count" id="navPremature"></span></a>
-    <a href="#/history" data-nav="history"><span class="ico">↺</span>Service log</a>
-  </nav>
-  <div class="sidebar-foot">
-    <div class="data-box">
-      <div class="data-title">Data <span title="Everything is stored in this browser (localStorage). Nothing is sent to a server.">ⓘ stored in this browser</span></div>
-      <div class="data-btns">
-        <button class="btn sm" id="btnResetDemo" onclick="resetDemo()">↻ Reset demo data</button>
-        <button class="btn sm" id="btnStartEmpty" onclick="startEmpty()">∅ Start empty</button>
-        <button class="btn sm ghost" id="btnExport" onclick="exportData()">⤓ Export</button>
-        <button class="btn sm ghost" id="btnImport" onclick="importData()">⤒ Import</button>
-      </div>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-name">WEARLINE</span>
+      <span class="brand-tag">INDUSTRIAL PROCESSING</span>
     </div>
-    Urgent = &lt; 48 production hours left<br>Week = due by Sunday 23:59</div>
-</aside>
-<div class="main">
-  <header class="topbar">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-    <h1 id="pageTitle">Dashboard</h1>
-    <div class="top-badges">
-      <a href="#/dashboard" class="pill pill-red" title="Urgent: under 48 h remaining"><span class="dot"></span>Urgent <b id="hdrUrgent">0</b></a>
-      <a href="#/dashboard" class="pill pill-amber" title="Due this week"><span class="dot"></span>This week <b id="hdrWeek">0</b></a>
-      <a href="#/premature" class="pill pill-violet" title="Premature failures"><span class="dot"></span>Premature <b id="hdrPremature">0</b></a>
-      <span class="clock" id="clock"></span>
-    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Huvudnavigation">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="start">Start</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="produkter">Produkter</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="specifikationer">Specifikationer</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="om-oss">Om oss</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="kontakt">Kontakt</button>
+    </nav>
   </header>
-  <main id="view"></main>
-</div>
-<div class="modal-backdrop" id="modal"><div class="modal" role="dialog"><div id="modalBody"></div></div></div>
-<div id="toast"></div>
-<script src="js/backend.js"></script>
-<script src="js/app.js"></script>
+
+  <main class="container">
+    <!-- FLIK 1: START -->
+    <section id="tab-start" class="tab-panel active" role="tabpanel">
+      <div class="hero-card">
+        <p class="eyebrow">BUILT TO WITHSTAND. ENGINEERED TO OUTPERFORM.</p>
+        <h1>Tung bearbetning och krossning för krävande drift</h1>
+        <p class="lead">
+          Wearline utvecklar robusta kross- och processystem byggda för hög kontinuerlig belastning,
+          kort stilleståndstid och förutsägbar driftsekonomi i industriella miljöer.
+        </p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" data-goto-tab="produkter">Utforska produkter</button>
+          <button class="btn btn-secondary" type="button" data-goto-tab="kontakt">Begär offert</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h2>Hög driftsäkerhet</h2>
+          <p>Förstärkta konstruktioner och slitstarka komponenter anpassade för tuff materialhantering.</p>
+        </article>
+        <article class="card">
+          <h2>Modulär integration</h2>
+          <p>Sömlös samverkan mellan krossenheter, matning, transport och efterföljande processled.</p>
+        </article>
+        <article class="card">
+          <h2>Snabb service</h2>
+          <p>Tydlig dokumentation, reservdelsstruktur och teknisk rådgivning för minimal driftstörning.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FLIK 2: PRODUKTER -->
+    <section id="tab-produkter" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h1>Produkter &amp; System</h1>
+        <p>Filtrera sortimentet efter systemtyp eller driftområde.</p>
+        <div class="filter-bar">
+          <button class="filter-btn active" type="button" data-filter="all">Alla</button>
+          <button class="filter-btn" type="button" data-filter="kross">Krossning</button>
+          <button class="filter-btn" type="button" data-filter="process">Processystem</button>
+        </div>
+      </div>
+
+      <div class="grid-2" id="product-list">
+        <article class="card product-item" data-category="kross">
+          <span class="badge">KROSSNING</span>
+          <h2>Wearline Crusher WR-5000</h2>
+          <p>Kraftfull primär- och sekundärkross konstruerad för tunga materialflöden och hög genomströmning.</p>
+          <ul class="specs-mini">
+            <li>Kapacitet: upp till 850 t/h</li>
+            <li>Drivning: tung industridrift</li>
+            <li>Användning: berg, malm, återvinning</li>
+          </ul>
+        </article>
+
+        <article class="card product-item" data-category="process">
+          <span class="badge">PROCESSYSTEM</span>
+          <h2>Wearline Processing System WP-3000</h2>
+          <p>Integrerad linje för sortering, matning och materialflöde med hög precision och låg energiförlust.</p>
+          <ul class="specs-mini">
+            <li>Flödesstyrning: kontinuerlig drift</li>
+            <li>Konstruktion: stålram med skyddszoner</li>
+            <li>Användning: linjedrift &amp; efterbearbetning</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FLIK 3: SPECIFIKATIONER -->
+    <section id="tab-specifikationer" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h1>Tekniska specifikationer &amp; Kapacitetskalkyl</h1>
+        <p>Jämför nyckeldata och uppskatta ungefärlig produktion över tid.</p>
+      </div>
+
+      <div class="table-wrap card">
+        <table>
+          <thead>
+            <tr>
+              <th>Egenskap</th>
+              <th>Crusher WR-5000</th>
+              <th>Processing System WP-3000</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nominell maxkapacitet</td>
+              <td>850 ton / timme</td>
+              <td>620 ton / timme</td>
+            </tr>
+            <tr>
+              <td>Driftcykel</td>
+              <td>24/7 kontinuerlig industridrift</td>
+              <td>24/7 kontinuerlig linjedrift</td>
+            </tr>
+            <tr>
+              <td>Slitskyddsnivå</td>
+              <td>Heavy-Duty förstärkt</td>
+              <td>High-Wear linjeskydd</td>
+            </tr>
+            <tr>
+              <td>Underhållsåtkomst</td>
+              <td>Serviceplattformar &amp; inspektionsluckor</td>
+              <td>Modulära sektioner &amp; skyddsräcken</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card calc-box">
+        <h2>Snabbkalkyl: Uppskattad volym</h2>
+        <div class="calc-controls">
+          <label>
+            Enhet
+            <select id="calc-unit">
+              <option value="850">Crusher WR-5000 (850 t/h)</option>
+              <option value="620">Processing System WP-3000 (620 t/h)</option>
+            </select>
+          </label>
+          <label>
+            Belastningsgrad (%)
+            <input id="calc-load" type="number" min="10" max="100" value="80">
+          </label>
+          <label>
+            Drifttimmar
+            <input id="calc-hours" type="number" min="1" max="744" value="24">
+          </label>
+        </div>
+        <p class="calc-result" id="calc-output">Uppskattad volym: 16 320 ton</p>
+      </div>
+    </section>
+
+    <!-- FLIK 4: OM OSS -->
+    <section id="tab-om-oss" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h1>Om Wearline</h1>
+        <p>Ingenjörskonst byggd för miljöer där kompromisser inte fungerar.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>Vår filosofi</h2>
+          <p>
+            Varje detalj i Wearlines utrustning dimensioneras för att stå emot vibrationer,
+            nötning och kontinuerlig belastning. Vi fokuserar på mekanisk styrka, servicevänlighet
+            och lång livslängd.
+          </p>
+        </article>
+        <article class="card">
+          <h2>Från idé till drift</h2>
+          <p>
+            Vi stöttar hela vägen från behovsanalys och layout till installation, driftsättning
+            och löpande reservdels- och serviceplanering.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FLIK 5: KONTAKT -->
+    <section id="tab-kontakt" class="tab-panel" role="tabpanel">
+      <div class="section-head">
+        <h1>Kontakt &amp; Offertförfrågan</h1>
+        <p>Skicka en förfrågan om WR-5000, WP-3000 eller anpassad anläggning.</p>
+      </div>
+
+      <form id="contact-form" class="card contact-form">
+        <div class="grid-2">
+          <label>
+            Namn
+            <input type="text" name="name" required placeholder="Ditt namn">
+          </label>
+          <label>
+            Företag
+            <input type="text" name="company" placeholder="Företagsnamn">
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            E-post
+            <input type="email" name="email" required placeholder="namn@foretag.se">
+          </label>
+          <label>
+            Intresseområde
+            <select name="interest">
+              <option value="Crusher WR-5000">Crusher WR-5000</option>
+              <option value="Processing System WP-3000">Processing System WP-3000</option>
+              <option value="Komplett processlinje">Komplett processlinje</option>
+              <option value="Service &amp; reservdelar">Service &amp; reservdelar</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Meddelande / kravspecifikation
+          <textarea name="message" rows="4" required placeholder="Beskriv material, önskad kapacitet eller tidsplan..."></textarea>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Skicka förfrågan</button>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
